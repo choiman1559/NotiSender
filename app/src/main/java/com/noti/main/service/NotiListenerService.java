@@ -909,11 +909,31 @@ public class NotiListenerService extends NotificationListenerService {
     private static void sendFCMNotificationWrapper(JSONObject notification, String PackageName, Context context) {
         new Thread(() -> {
             try {
-                sendFCMNotification(notification, PackageName, context);
+                if(context.getSharedPreferences(Application.PREFS_NAME, MODE_PRIVATE).getBoolean("useLegacyAPI", false)) {
+                    sendFCMNotification(notification, PackageName, context);
+                } else {
+                    sendBackendNotification(notification, PackageName, context);
+                }
             } catch (JSONException e) {
                 throw new RuntimeException(e);
             }
         }).start();
+    }
+
+    private static void sendBackendNotification(JSONObject notification, String PackageName, Context context) throws JSONException {
+        PowerUtils manager = getInstance().manager;
+        final String TAG = "NOTIFICATION TAG";
+        JSONObject objToSend = new JSONObject();
+        objToSend.put("message", notification);
+
+        PacketRequester.addToRequestQueue(context, PacketConst.SERVICE_TYPE_PUSH_TRANSFER, objToSend, response -> {
+            Log.i(TAG, "onResponse: " + response.toString() + " ,package: " + PackageName);
+            manager.release();
+        }, error -> {
+            Toast.makeText(context, "Failed to send Notification! Please check internet and try again!", Toast.LENGTH_SHORT).show();
+            Log.e(TAG, "onErrorResponse: Didn't work, message: " + error.toString() + " ,package: " + PackageName);
+            manager.release();
+        });
     }
 
     private static void sendFCMNotification(JSONObject notification, String PackageName, Context context) throws JSONException {

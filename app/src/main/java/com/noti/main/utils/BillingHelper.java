@@ -35,7 +35,7 @@ public class BillingHelper implements BillingListener {
     private String lastPurchasedItem = "";
 
     @Override
-    public void onBillingEvent(@NonNull BillingEvent billingEvent, @Nullable String s, @Nullable Integer integer) {
+    public void onBillingEvent(@NonNull BillingEvent billingEvent, @Nullable String s, @Nullable Integer integer, @Nullable Integer integer1) {
         if (billingEvent == BillingEvent.PURCHASE_COMPLETE) {
             if(!lastPurchasedItem.isEmpty()) {
                 instance.mBillingCallback.onPurchased(instance.lastPurchasedItem);
@@ -47,7 +47,7 @@ public class BillingHelper implements BillingListener {
                 lastPurchasedItem = "";
             }
         } else if(billingEvent == BillingEvent.QUERY_OWNED_PURCHASES_COMPLETE && isNeedToConsume) {
-            instance.mBillingHelper.consumePurchase(Objects.requireNonNull(instance.mBillingHelper.getPurchaseWithProductName(DonateID)));
+            instance.mBillingHelper.consumePurchase(Objects.requireNonNull(instance.mBillingHelper.getPurchasesWithProductName(DonateID).get(0)));
             isNeedToConsume = false;
         }
     }
@@ -92,7 +92,7 @@ public class BillingHelper implements BillingListener {
 
     public void Subscribe(Activity mContext) {
         instance.lastPurchasedItem = SubscribeID;
-        instance.mBillingHelper.launchPurchaseFlow(mContext, SubscribeID, null, null, null, 0);
+        instance.mBillingHelper.launchPurchaseFlow(mContext, SubscribeID, null, null, null, false);
     }
 
     public boolean isSubscribed() {
@@ -121,7 +121,7 @@ public class BillingHelper implements BillingListener {
 
     public void Donate(Activity mContext) {
         instance.lastPurchasedItem = DonateID;
-        instance.mBillingHelper.launchPurchaseFlow(mContext, DonateID, null, null, null, 0);
+        instance.mBillingHelper.launchPurchaseFlow(mContext, DonateID, null, null, null, false);
     }
 
     public void Destroy() {

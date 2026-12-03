@@ -24,6 +24,10 @@
 -keep class com.noti.** implements java.io.Serializable { *; }
 -keep class com.noti.** implements android.os.Parcelable { *; }
 
+-dontwarn org.apache.commons.**
+-keep class org.apache.http.** { *; }
+-dontwarn org.apache.http.**
+
 -keep public class com.google.firebase.** { *; }
 -keep class com.google.auth.** { *; }
 -keep class com.google.api.client.** { *; }

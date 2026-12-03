@@ -10,6 +10,7 @@ public class PacketConst {
     public final static String SERVICE_TYPE_FILE_LIST = "type_file_list";
     public final static String SERVICE_TYPE_PACKET_BONDING = "type_packet_bonding";
     public final static String SERVICE_TYPE_PING_SERVER = "type_ping";
+    public final static String SERVICE_TYPE_PUSH_TRANSFER = "type_push";
 
     public final static String REQUEST_POST_SHORT_TERM_DATA = "request_post_short_term_data";
     public final static String REQUEST_GET_SHORT_TERM_DATA = "request_get_short_term_data";
