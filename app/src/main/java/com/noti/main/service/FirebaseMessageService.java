@@ -261,7 +261,7 @@ public class FirebaseMessageService extends FirebaseMessagingService {
                     return;
                 }
 
-                String Date = map.get("date");
+                Object Date = ((Map<String, ?>) (map)).get("date");
                 if (Date != null) {
                     String DeadlineValue = prefs.getString("ReceiveDeadline", "No deadline");
                     if (!DeadlineValue.equals("No deadline")) {
@@ -269,7 +269,13 @@ public class FirebaseMessageService extends FirebaseMessagingService {
                             DeadlineValue = prefs.getString("DeadlineCustomValue", "5 min");
                         try {
                             long calculated = parseTimeAndUnitToLong(DeadlineValue);
-                            Date ReceivedDate = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).parse(Date);
+                            Date ReceivedDate = null;
+                            if(Date instanceof Long) {
+                                ReceivedDate = new Date((Long) Date);
+                            } else if (Date instanceof String) {
+                                ReceivedDate = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).parse((String) Date);
+                            }
+
                             if (ReceivedDate != null && (System.currentTimeMillis() - ReceivedDate.getTime()) > calculated) {
                                 return;
                             }

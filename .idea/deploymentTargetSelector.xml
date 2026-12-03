@@ -75,11 +75,11 @@
         </DialogSelection>
       </SelectionState>
       <SelectionState runConfigName="main">
-        <option name="selectionMode" value="DIALOG" />
-        <DropdownSelection timestamp="2026-12-03T12:03:05.001020051Z">
+        <option name="selectionMode" value="DROPDOWN" />
+        <DropdownSelection timestamp="2026-12-03T13:34:47.801024812Z">
           <Target type="DEFAULT_BOOT">
             <handle>
-              <DeviceId pluginId="PhysicalDevice" identifier="serial=HA1PCVMW" />
+              <DeviceId pluginId="PhysicalDevice" identifier="serial=R5CR30T51RX" />
             </handle>
           </Target>
         </DropdownSelection>
